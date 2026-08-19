@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> — Turismo de El Salvador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#132420;
+    --paper:#FBF6EC;
+    --teal-deep:#16423C;
+    --teal-mid:#2C6E63;
+    --turquoise:#5CC8C2;
+    --gold:#F0A833;
+    --coral:#F0693E;
+    --line: rgba(19,36,32,0.14);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal-mid);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--coral);
+    display:inline-block;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    padding:14px 26px;
+    border-radius:999px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:focus-visible{ outline:3px solid var(--turquoise); outline-offset:3px; }
+  .btn-primary{
+    background:var(--coral);
+    color:#fff;
+    box-shadow:0 8px 20px rgba(240,105,62,0.32);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(240,105,62,0.4); }
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--teal-deep);
+    color:var(--teal-deep);
+  }
+  .btn-ghost:hover{ background:var(--teal-deep); color:#fff; }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,246,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+    gap:24px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.3rem;
+    color:var(--teal-deep);
+    white-space:nowrap;
+  }
+  .logo svg{ width:36px; height:36px; flex-shrink:0; }
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:9px 16px;
+    flex:1;
+    max-width:280px;
+    min-width:120px;
+  }
+  .search-box input{
+    border:none; outline:none; background:none;
+    font-family:'Work Sans',sans-serif;
+    font-size:0.88rem;
+    width:100%;
+    color:var(--ink);
+  }
+  .search-box svg{ width:16px; height:16px; color:var(--teal-mid); flex-shrink:0; }
+  nav.menu{
+    display:flex;
+    gap:6px;
+  }
+  nav.menu a{
+    font-size:0.92rem;
+    font-weight:500;
+    padding:9px 16px;
+    border-radius:999px;
+    transition:background .15s ease, color .15s ease;
+  }
+  nav.menu a:hover{ background:var(--teal-deep); color:#fff; }
+  .menu-toggle{
+    display:none;
+    background:none; border:none; cursor:pointer;
+    color:var(--teal-deep);
+  }
+  .menu-toggle svg{ width:28px; height:28px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 4vw, 3.4rem);
+    color:var(--teal-deep);
+    margin:16px 0 20px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--coral);
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    max-width:46ch;
+    color:rgba(19,36,32,0.78);
+    margin-bottom:30px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-art{
+    position:relative;
+    border-radius:24px;
+    aspect-ratio:4/3.1;
+    overflow:hidden;
+    background:var(--teal-deep);
+    box-shadow:0 24px 50px rgba(22,66,60,0.28);
+  }
+  .hero-art img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  .hero-art::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(200deg, rgba(22,66,60,0.05) 30%, rgba(15,51,46,0.55) 100%);
+  }
+  .hero-art .photo-credit{
+    position:absolute; bottom:12px; right:14px;
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    color:rgba(255,255,255,0.7);
+    z-index:2;
+    letter-spacing:0.02em;
+  }
+  .hero-art .pin{
+    position:absolute; top:40%; left:48%;
+    width:34px; height:34px;
+    animation:bob 2.6s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  .route-strip{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    margin-top:52px;
+  }
+  .route-strip svg{ width:100%; height:34px; }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:76px 0; }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(1.7rem,2.8vw,2.4rem); color:var(--teal-deep); margin-top:12px; }
+
+  /* ---------- PROBLEMA / SOLUCION ---------- */
+  .split{
+    background:#fff;
+  }
+  .split-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .split-card{
+    padding:48px 40px;
+    text-align:center;
+  }
+  .split-card:first-child{ border-right:1px solid var(--line); background:#FBEFE3; }
+  .split-card:last-child{ background:#EAF5F2; }
+  .icon-circle{
+    width:76px; height:76px;
+    border-radius:50%;
+    margin:0 auto 22px;
+    display:flex; align-items:center; justify-content:center;
+    background:#fff;
+    border:2px solid var(--line);
+  }
+  .icon-circle svg{ width:34px; height:34px; }
+  .split-card:first-child .icon-circle svg{ color:var(--coral); }
+  .split-card:last-child .icon-circle svg{ color:var(--teal-mid); }
+  .split-card h3{ font-size:1.3rem; color:var(--teal-deep); margin-bottom:10px; }
+  .split-card p{ color:rgba(19,36,32,0.72); max-width:36ch; margin:0 auto; }
+
+  /* ---------- CARACTERISTICAS: ejemplos interactivos reales ---------- */
+  .features{ background:var(--teal-deep); color:#fff; }
+  .features .eyebrow{ color:var(--turquoise); }
+  .features .eyebrow::before{ background:var(--gold); }
+  .features .section-head h2{ color:#fff; }
+
+  .tabs-nav{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .tab-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.9rem;
+    font-weight:600;
+    color:rgba(255,255,255,0.75);
+    background:rgba(255,255,255,0.06);
+    border:1.5px solid rgba(255,255,255,0.18);
+    border-radius:999px;
+    padding:11px 20px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .tab-btn svg{ width:16px; height:16px; flex-shrink:0; }
+  .tab-btn:hover{ border-color:var(--turquoise); color:#fff; }
+  .tab-btn.active{ background:var(--coral); border-color:var(--coral); color:#fff; }
+
+  .tab-panel{
+    display:none;
+    background:#153F39;
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:var(--radius);
+    padding:36px;
+  }
+  .tab-panel.active{ display:block; }
+  .panel-head{ margin-bottom:26px; max-width:56ch; }
+  .panel-head h3{ font-size:1.3rem; margin-bottom:6px; }
+  .panel-head p{ color:rgba(255,255,255,0.65); font-size:0.92rem; }
+
+  /* -- Mapa interactivo -- */
+  .map-demo{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:24px;
+  }
+  .map-stage{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    min-height:320px;
+    background:linear-gradient(160deg, var(--teal-mid), var(--turquoise));
+  }
+  .map-stage svg.map-bg{ position:absolute; inset:0; width:100%; height:100%; }
+  .map-pin{
+    position:absolute;
+    transform:translate(-50%, -100%);
+    width:30px; height:30px;
+    border:none; background:none; padding:0; cursor:pointer;
+  }
+  .map-pin svg{ width:100%; height:100%; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.35)); transition:transform .15s ease; }
+  .map-pin:hover svg{ transform:scale(1.12); }
+  .map-pin.active svg path.pin-fill{ fill:var(--gold); }
+  .map-info{
+    background:#0F332E;
+    border-radius:12px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .map-info .destino-tag{ margin-bottom:10px; }
+  .map-info h4{ font-family:'Fraunces', serif; font-size:1.3rem; color:#fff; margin-bottom:10px; }
+  .map-info p{ color:rgba(255,255,255,0.68); font-size:0.92rem; margin-bottom:14px; }
+
+  /* -- Reseñas de usuarios -- */
+  .reviews-controls{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+  .review-list{ display:grid; gap:12px; }
+  .review-card{
+    display:flex; gap:16px;
+    background:#0F332E;
+    border-radius:12px;
+    padding:20px 22px;
+  }
+  .review-avatar{
+    width:44px; height:44px; border-radius:50%; flex-shrink:0;
+    background:var(--gold);
+    color:#153F39;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1rem;
+  }
+  .review-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+  .review-name{ font-weight:600; font-size:0.95rem; }
+  .review-stars{ color:var(--gold); font-size:0.85rem; letter-spacing:1px; }
+  .review-destino{ font-family:'Space Mono', monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--turquoise); }
+  .review-card p{ color:rgba(255,255,255,0.68); font-size:0.9rem; }
+
+  /* -- Rutas sugeridas -- */
+  .route-form{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end; margin-bottom:26px; }
+  .route-field{ display:flex; flex-direction:column; gap:6px; }
+  .route-field label{
+    font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em;
+    color:rgba(255,255,255,0.6);
+  }
+  .route-field select{
+    background:rgba(255,255,255,0.08);
+    border:1.5px solid rgba(255,255,255,0.2);
+    border-radius:10px;
+    padding:11px 14px;
+    color:#fff;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.9rem;
+    min-width:190px;
+  }
+  .route-field select option{ color:var(--ink); }
+  .route-output{ display:grid; gap:12px; }
+  .route-step{ display:flex; gap:16px; background:#0F332E; border-radius:10px; padding:16px 18px; align-items:flex-start; }
+  .route-step .time{ font-family:'Space Mono', monospace; color:var(--gold); font-size:0.82rem; white-space:nowrap; padding-top:2px; }
+  .route-step h4{ font-family:'Fraunces', serif; font-size:1.02rem; color:#fff; margin-bottom:3px; }
+  .route-step p{ color:rgba(255,255,255,0.65); font-size:0.88rem; }
+  .route-placeholder{ text-align:center; color:rgba(255,255,255,0.5); font-size:0.92rem; padding:34px 10px; }
+
+  /* -- Buscador de lugares (compartido) -- */
+  .explorer-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .explorer-head h3{ font-size:1.3rem; margin-bottom:6px; }
+  .explorer-head p{ color:rgba(255,255,255,0.65); font-size:0.92rem; max-width:44ch; }
+  .result-count{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    color:var(--gold);
+    white-space:nowrap;
+    padding-top:4px;
+  }
+  .explorer-controls{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .explorer-search{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:rgba(255,255,255,0.08);
+    border:1.5px solid rgba(255,255,255,0.18);
+    border-radius:999px;
+    padding:11px 18px;
+    flex:1;
+    min-width:220px;
+  }
+  .explorer-search svg{ width:17px; height:17px; color:var(--turquoise); flex-shrink:0; }
+  .explorer-search input{
+    background:none; border:none; outline:none;
+    color:#fff; font-family:'Work Sans',sans-serif; font-size:0.92rem;
+    width:100%;
+  }
+  .explorer-search input::placeholder{ color:rgba(255,255,255,0.45); }
+  .filter-pills{ display:flex; gap:8px; flex-wrap:wrap; }
+  .pill{
+    font-family:'Work Sans', sans-serif;
+    font-size:0.85rem;
+    font-weight:600;
+    color:rgba(255,255,255,0.75);
+    background:transparent;
+    border:1.5px solid rgba(255,255,255,0.22);
+    border-radius:999px;
+    padding:10px 18px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pill:hover{ border-color:var(--turquoise); color:#fff; }
+  .pill.active{ background:var(--coral); border-color:var(--coral); color:#fff; }
+  .destinos-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:18px;
+  }
+  .destino-card{
+    background:#0F332E;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    overflow:hidden;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .destino-card:hover{ transform:translateY(-4px); border-color:var(--turquoise); }
+  .destino-art{
+    height:110px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .destino-art svg{ width:40px; height:40px; }
+  .destino-card .body{ padding:18px 20px 22px; }
+  .destino-tag{
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:block;
+    margin-bottom:8px;
+  }
+  .destino-card h4{
+    font-family:'Fraunces', serif;
+    font-size:1.05rem;
+    color:#fff;
+    margin-bottom:6px;
+  }
+  .destino-card p{ font-size:0.86rem; color:rgba(255,255,255,0.62); margin-bottom:12px; }
+  .destino-meta{
+    display:flex; align-items:center; gap:6px;
+    font-size:0.8rem; color:rgba(255,255,255,0.7);
+  }
+  .destino-meta svg{ width:14px; height:14px; color:var(--gold); }
+  .no-results{
+    grid-column:1 / -1;
+    text-align:center;
+    padding:44px 20px;
+    color:rgba(255,255,255,0.55);
+    font-size:0.94rem;
+    display:none;
+  }
+  .no-results.show{ display:block; }
+  @media (max-width: 880px){
+    .destinos-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width: 560px){
+    .destinos-grid{ grid-template-columns:1fr; }
+    .explorer{ padding:26px 20px; }
+  }
+
+  /* ---------- CONTACTO ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:#fff;
+  }
+  .contact-form{ padding:48px 44px; }
+  .contact-form h3{ color:var(--teal-deep); font-size:1.5rem; margin-bottom:8px; }
+  .contact-form p.sub{ color:rgba(19,36,32,0.65); margin-bottom:26px; font-size:0.95rem; }
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block;
+    font-size:0.78rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--teal-mid);
+    margin-bottom:6px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    font-family:'Work Sans', sans-serif;
+    font-size:0.95rem;
+    color:var(--ink);
+    background:#FBF6EC;
+    transition:border-color .15s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--teal-mid);
+  }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .map-pane{
+    position:relative;
+    background:linear-gradient(150deg,#EAF5F2,#FBEFE3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    min-height:340px;
+  }
+  .map-pane svg{ width:100%; max-width:340px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:26px 0;
+  }
+  footer .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  footer p{ font-size:0.85rem; color:rgba(19,36,32,0.6); }
+  .socials{ display:flex; gap:10px; }
+  .socials a{
+    width:38px; height:38px;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    color:var(--teal-deep);
+    transition:background .15s ease, color .15s ease;
+  }
+  .socials a:hover{ background:var(--teal-deep); color:#fff; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 880px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero{ padding-top:36px; }
+    .split-grid, .contact-grid, .map-demo{ grid-template-columns:1fr; }
+    .tab-panel{ padding:26px 22px; }
+    .split-card:first-child{ border-right:none; border-bottom:1px solid var(--line); }
+    .search-box{ display:none; }
+    nav.menu{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      padding:10px 32px 18px;
+      display:none;
+      gap:2px;
+    }
+    nav.menu.open{ display:flex; }
+    nav.menu a{ padding:12px 10px; }
+    .menu-toggle{ display:block; }
+  }
+  @media (max-width: 480px){
+    .wrap{ padding:0 20px; }
+    .contact-form{ padding:34px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-art .pin{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="23" stroke="#16423C" stroke-width="2"/>
+        <path d="M24 10c-6.6 0-12 5.2-12 11.6C12 30 24 40 24 40s12-10 12-18.4C36 15.2 30.6 10 24 10z" fill="#F0693E"/>
+        <circle cx="24" cy="21" r="5.4" fill="#FBF6EC"/>
+        <path d="M6 30c4-2 8-2 12 0s8 2 12 0 8-2 12 0" stroke="#5CC8C2" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Travesía El Salvador
+    </a>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" placeholder="Buscar destinos...">
+    </div>
+
+    <nav class="menu" id="mainMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#problema">Problema</a>
+      <a href="#solucion">Solución</a>
+      <a href="#caracteristicas">Características</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Turismo local · El Salvador</span>
+      <h1>El mapa que le da <em>voz</em> a cada pueblo, ruta y destino de El Salvador</h1>
+      <p class="lead">Travesia El Salvador reúne mapas interactivos, rutas sugeridas y reseñas reales de los lugares que hacen único a El Salvador  desde el Lago de Coatepeque hasta la Ruta de las Flores para que las comunidades sean encontradas sin gastar un peso en publicidad.</p>
+      <div class="hero-actions">
+        <a href="#caracteristicas" class="btn btn-primary">
+          Explorar Destinos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contacto" class="btn btn-ghost">Sumar mi negocio</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago_de_Coatepeque_28-11-2014_(2).JPG?width=1000" alt="Lago de Coatepeque, El Salvador">
+      <svg class="pin" viewBox="0 0 34 34" fill="none">
+        <path d="M17 2C10 2 5 7.4 5 13.6 5 22 17 32 17 32s12-10 12-18.4C29 7.4 24 2 17 2z" fill="#F0693E"/>
+        <circle cx="17" cy="13" r="4.6" fill="#FBF6EC"/>
+      </svg>
+      <span class="photo-credit">Lago de Coatepeque · Santa Ana, El Salvador</span>
+    </div>
+  </div>
+
+  <div class="route-strip wrap">
+    <svg viewBox="0 0 1180 34" preserveAspectRatio="none">
+      <path d="M0 17 H1180" stroke="#16423C" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.35"/>
+    </svg>
+  </div>
+</section>
+
+<section class="split" id="problema">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Por qué existimos</span>
+      <h2>Un problema de visibilidad, no de calidad</h2>
+    </div>
+    <div class="split-grid">
+      <div class="split-card" id="problema-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v3l2 2"/></svg>
+        </div>
+        <h3>El problema</h3>
+        <p>El turismo local de El Salvador es poco conocido y difícil de encontrar en internet. Pueblos, cascadas y comida típica se pierden por falta de presupuesto publicitario.</p>
+      </div>
+      <div class="split-card" id="solucion">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L2 8l10 6 10-6-10-6z"/><path d="M2 16l10 6 10-6"/><path d="M2 12l10 6 10-6"/></svg>
+        </div>
+        <h3>La solución</h3>
+        <p>Una plataforma centralizada con rutas, mapas y reseñas de los destinos turísticos de El Salvador: navegación rápida, adaptada a cualquier dispositivo y gratuita para las comunidades que promociona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="caracteristicas">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Lo que incluye</span>
+      <h2>Características</h2>
+    </div>
+
+    <div class="tabs-nav" id="featureTabs" role="tablist">
+      <button class="tab-btn active" data-tab="mapa" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+        Mapa interactivo
+      </button>
+      <button class="tab-btn" data-tab="resenas" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+        Reseñas de usuarios
+      </button>
+      <button class="tab-btn" data-tab="rutas" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 7c4 0 3 9 7 9"/></svg>
+        Rutas sugeridas
+      </button>
+      <button class="tab-btn" data-tab="buscador" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        Buscador de lugares
+      </button>
+    </div>
+
+    <!-- Panel 1: Mapa interactivo -->
+    <div class="tab-panel active" id="panel-mapa" role="tabpanel">
+      <div class="panel-head">
+        <h3>Explora el mapa</h3>
+        <p>Toca un punto para ver la información real que vería un visitante: nombre, categoría y calificación.</p>
+      </div>
+      <div class="map-demo">
+        <div class="map-stage">
+          <svg class="map-bg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 240 Q100 200 200 250 T400 220 V320 H0 Z" fill="rgba(255,255,255,0.1)"/>
+            <path d="M0 270 Q120 230 220 270 T400 250 V320 H0 Z" fill="rgba(255,255,255,0.16)"/>
+            <path d="M20 40 L120 90 L200 50 L300 110 L380 70" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>
+          </svg>
+          <button class="map-pin active" style="top:34%; left:20%;" data-destino="coatepeque">
+            <svg viewBox="0 0 34 34" fill="none"><path class="pin-fill" d="M17 2C10 2 5 7.4 5 13.6 5 22 17 32 17 32s12-10 12-18.4C29 7.4 24 2 17 2z" fill="#F0693E"/><circle cx="17" cy="13" r="4.6" fill="#FBF6EC"/></svg>
+          </button>
+          <button class="map-pin" style="top:58%; left:42%;" data-destino="flores">
+            <svg viewBox="0 0 34 34" fill="none"><path class="pin-fill" d="M17 2C10 2 5 7.4 5 13.6 5 22 17 32 17 32s12-10 12-18.4C29 7.4 24 2 17 2z" fill="#F0693E"/><circle cx="17" cy="13" r="4.6" fill="#FBF6EC"/></svg>
+          </button>
+          <button class="map-pin" style="top:26%; left:66%;" data-destino="ceren">
+            <svg viewBox="0 0 34 34" fill="none"><path class="pin-fill" d="M17 2C10 2 5 7.4 5 13.6 5 22 17 32 17 32s12-10 12-18.4C29 7.4 24 2 17 2z" fill="#F0693E"/><circle cx="17" cy="13" r="4.6" fill="#FBF6EC"/></svg>
+          </button>
+          <button class="map-pin" style="top:70%; left:76%;" data-destino="tunco">
+            <svg viewBox="0 0 34 34" fill="none"><path class="pin-fill" d="M17 2C10 2 5 7.4 5 13.6 5 22 17 32 17 32s12-10 12-18.4C29 7.4 24 2 17 2z" fill="#F0693E"/><circle cx="17" cy="13" r="4.6" fill="#FBF6EC"/></svg>
+          </button>
+        </div>
+        <div class="map-info" id="mapInfo">
+          <!-- contenido inyectado por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Reseñas de usuarios -->
+    <div class="tab-panel" id="panel-resenas" role="tabpanel">
+      <div class="panel-head">
+        <h3>Lo que dicen los viajeros</h3>
+        <p>Filtra reseñas reales por calificación, igual que lo harían tus visitantes.</p>
+      </div>
+      <div class="reviews-controls" id="reviewFilters">
+        <button class="tab-btn active" data-rating="todas">Todas</button>
+        <button class="tab-btn" data-rating="5">★★★★★</button>
+        <button class="tab-btn" data-rating="4">★★★★☆</button>
+        <button class="tab-btn" data-rating="3">3 o menos</button>
+      </div>
+      <div class="review-list" id="reviewList">
+        <div class="review-card" data-rating="5">
+          <div class="review-avatar">MG</div>
+          <div>
+            <div class="review-top">
+              <span class="review-name">María González</span>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <span class="review-destino">Lago de Coatepeque</span>
+            <p>El color turquesa del agua es real, no es filtro. Fuimos entre semana y casi no había gente.</p>
+          </div>
+        </div>
+        <div class="review-card" data-rating="4">
+          <div class="review-avatar">CR</div>
+          <div>
+            <div class="review-top">
+              <span class="review-name">Carlos Ramírez</span>
+              <span class="review-stars">★★★★☆</span>
+            </div>
+            <span class="review-destino">Ruta de las Flores</span>
+            <p>Juayúa y Ataco tienen un ambiente único. La feria gastronómica del fin de semana vale mucho la pena.</p>
+          </div>
+        </div>
+        <div class="review-card" data-rating="5">
+          <div class="review-avatar">AP</div>
+          <div>
+            <div class="review-top">
+              <span class="review-name">Ana Paredes</span>
+              <span class="review-stars">★★★★★</span>
+            </div>
+            <span class="review-destino">Joya de Cerén</span>
+            <p>El guía explicó cada rincón del sitio arqueológico con mucho detalle. Impresionante que sea Patrimonio de la Humanidad.</p>
+          </div>
+        </div>
+        <div class="review-card" data-rating="3">
+          <div class="review-avatar">JM</div>
+          <div>
+            <div class="review-top">
+              <span class="review-name">Jorge Medina</span>
+              <span class="review-stars">★★★☆☆</span>
+            </div>
+            <span class="review-destino">Playa El Tunco</span>
+            <p>Buenas olas para principiantes, aunque conviene llegar temprano antes de que se llene de gente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Rutas sugeridas -->
+    <div class="tab-panel" id="panel-rutas" role="tabpanel">
+      <div class="panel-head">
+        <h3>Arma tu ruta</h3>
+        <p>Elige tu interés y el tiempo disponible; generamos un itinerario real con paradas y horarios.</p>
+      </div>
+      <div class="route-form">
+        <div class="route-field">
+          <label for="routeInteres">Interés</label>
+          <select id="routeInteres">
+            <option value="naturaleza">Naturaleza</option>
+            <option value="gastronomia">Gastronomía</option>
+            <option value="cultura">Cultura</option>
+            <option value="aventura">Aventura</option>
+          </select>
+        </div>
+        <div class="route-field">
+          <label for="routeDuracion">Duración</label>
+          <select id="routeDuracion">
+            <option value="medio">Medio día</option>
+            <option value="completo">Día completo</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="generarRuta">Generar ruta</button>
+      </div>
+      <div class="route-output" id="routeOutput">
+        <p class="route-placeholder">Elige un interés y una duración, luego toca "Generar ruta".</p>
+      </div>
+    </div>
+
+    <!-- Panel 4: Buscador de lugares -->
+    <div class="tab-panel" id="panel-buscador" role="tabpanel">
+      <div class="explorer-head">
+        <div>
+          <h3>Prueba el buscador en vivo</h3>
+          <p>Escribe un destino o filtra por categoría. Así se vería el buscador que usarán tus visitantes.</p>
+        </div>
+        <span class="result-count" id="resultCount">6 destinos encontrados</span>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="explorer-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="destinoSearch" placeholder="Buscar por nombre, ej. 'Cascada'...">
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="todos">Todos</button>
+          <button class="pill" data-filter="naturaleza">Naturaleza</button>
+          <button class="pill" data-filter="gastronomia">Gastronomía</button>
+          <button class="pill" data-filter="cultura">Cultura</button>
+          <button class="pill" data-filter="aventura">Aventura</button>
+        </div>
+      </div>
+
+      <div class="destinos-grid" id="destinosGrid">
+        <div class="destino-card" data-categoria="naturaleza" data-nombre="lago de coatepeque santa ana">
+          <div class="destino-art" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Lago_de_Coatepeque_28-11-2014_(2).JPG?width=400'); background-size:cover; background-position:center;"></div>
+          <div class="body">
+            <span class="destino-tag">Naturaleza</span>
+            <h4>Lago de Coatepeque</h4>
+            <p>Lago volcánico color turquesa, ideal para kayak y miradores.</p>
+            <div class="destino-meta">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+              4.8 · Santa Ana
+            </div>
+          </div>
+        </div>
+
+        <div class="destino-card" data-categoria="gastronomia" data-nombre="feria gastronomica juayua ruta de las flores">
+          <div class="destino-art" style="background:linear-gradient(150deg,#F0A833,#F0693E);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M6 3v6a3 3 0 003 3 3 3 0 003-3V3"/><path d="M9 12v9"/><path d="M17 3c0 4-2 5-2 9v9"/></svg>
+          </div>
+          <div class="body">
+            <span class="destino-tag">Gastronomía</span>
+            <h4>Feria Gastronómica de Juayúa</h4>
+            <p>Puestos familiares de comida típica todos los fines de semana.</p>
+            <div class="destino-meta">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+              4.9 · Ruta de las Flores
+            </div>
+          </div>
+        </div>
+
+        <div class="destino-card" data-categoria="cultura" data-nombre="suchitoto pueblo colonial lago suchitlan">
+          <div class="destino-art" style="background:linear-gradient(150deg,#16423C,#2C6E63);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4-4 4 3 4-5 4 6"/></svg>
+          </div>
+          <div class="body">
+            <span class="destino-tag">Cultura</span>
+            <h4>Suchitoto</h4>
+            <p>Pueblo colonial junto al lago Suchitlán, calles empedradas y arte local.</p>
+            <div class="destino-meta">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+              4.7 · Cuscatlán
+            </div>
+          </div>
+        </div>
+
+        <div class="destino-card" data-categoria="aventura" data-nombre="playa el tunco surf la libertad">
+          <div class="destino-art" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tunco.jpg?width=400'); background-size:cover; background-position:center;"></div>
+          <div class="body">
+            <span class="destino-tag">Aventura</span>
+            <h4>Playa El Tunco</h4>
+            <p>El pueblo surfero más popular del país, con olas para todo nivel.</p>
+            <div class="destino-meta">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+              4.6 · La Libertad
+            </div>
+          </div>
+        </div>
+
+        <div class="destino-card" data-categoria="naturaleza" data-nombre="volcan de santa ana ilamatepec cerro verde">
+          <div class="destino-art" style="background:linear-gradient(150deg,#2C6E63,#F0A833);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2L4 12h4l-3 8h14l-3-8h4z"/></svg>
+          </div>
+          <div class="body">
+            <span class="destino-tag">Naturaleza</span>
+            <h4>Volcán de Santa Ana</h4>
+            <p>Caminata guiada hasta el cráter con laguna sulfurosa turquesa.</p>
+            <div class="destino-meta">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+              4.9 · Parque Cerro Verde
+            </div>
+          </div>
+        </div>
+
+        <div class="destino-card" data-categoria="cultura" data-nombre="joya de ceren sitio arqueologico unesco">
+          <div class="destino-art" style="background:linear-gradient(150deg,#F0693E,#16423C);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 21h16"/><path d="M6 21V9h9v12"/><path d="M15 11h2a2 2 0 010 4h-2"/></svg>
+          </div>
+          <div class="body">
+            <span class="destino-tag">Cultura</span>
+            <h4>Joya de Cerén</h4>
+            <p>Sitio arqueológico maya, Patrimonio de la Humanidad por la UNESCO.</p>
+            <div class="destino-meta">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>
+              5.0 · La Libertad
+            </div>
+          </div>
+        </div>
+
+        <p class="no-results" id="noResults">No encontramos destinos con ese criterio. Prueba con otra palabra o categoría.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Hablemos</span>
+      <h2>Contacto</h2>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <h3>Súmate a DestinoLocal</h3>
+        <p class="sub">¿Tienes un negocio o comunidad turística? Cuéntanos y te ayudamos a aparecer en el mapa.</p>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="field">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" placeholder="Cuéntanos sobre tu destino o negocio..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+      </form>
+
+      <div class="map-pane">
+        <svg viewBox="0 0 300 260" fill="none">
+          <rect x="4" y="4" width="292" height="252" rx="14" fill="#fff" stroke="#16423C" stroke-opacity="0.15" stroke-width="1.5"/>
+          <path d="M20 90 Q90 60 150 95 T280 80" stroke="#5CC8C2" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>
+          <path d="M20 170 Q100 200 160 165 T280 180" stroke="#F0A833" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>
+          <circle cx="150" cy="120" r="7" fill="#F0693E"/>
+          <path d="M150 90c-13 0-24 10.8-24 24 0 18 24 40 24 40s24-22 24-40c0-13.2-11-24-24-24z" fill="none" stroke="#F0693E" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Travesia · Todos los derechos reservados</p>
+    <div class="socials">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">ig</a>
+      <a href="#" aria-label="TikTok">tt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const mainMenu = document.getElementById('mainMenu');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mainMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Pestañas de Características: cambia entre los 4 ejemplos reales
+  const featureTabs = document.querySelectorAll('#featureTabs .tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  featureTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      featureTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      tabPanels.forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Mapa interactivo: datos reales de ejemplo por pin
+  const mapaData = {
+    coatepeque: { tag:'Naturaleza', nombre:'Lago de Coatepeque', desc:'Lago volcánico color turquesa, ideal para kayak y miradores.', meta:'4.8 · Santa Ana' },
+    flores: { tag:'Cultura', nombre:'Ruta de las Flores', desc:'Recorrido por pueblos coloniales como Juayúa, Ataco y Apaneca.', meta:'4.9 · Sonsonate / Ahuachapán' },
+    ceren: { tag:'Cultura', nombre:'Joya de Cerén', desc:'Sitio arqueológico maya, Patrimonio de la Humanidad por la UNESCO.', meta:'5.0 · La Libertad' },
+    tunco: { tag:'Aventura', nombre:'Playa El Tunco', desc:'El pueblo surfero más popular del país, con olas para todo nivel.', meta:'4.6 · La Libertad' }
+  };
+  const mapPins = document.querySelectorAll('.map-pin');
+  const mapInfo = document.getElementById('mapInfo');
+
+  function renderMapInfo(key){
+    const d = mapaData[key];
+    mapInfo.innerHTML =
+      '<span class="destino-tag">' + d.tag + '</span>' +
+      '<h4>' + d.nombre + '</h4>' +
+      '<p>' + d.desc + '</p>' +
+      '<div class="destino-meta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18 22l-6-4-6 4 1.5-7.6L2 9.6l7.1-.7L12 2z"/></svg>' + d.meta + '</div>';
+  }
+  mapPins.forEach(pin => {
+    pin.addEventListener('click', () => {
+      mapPins.forEach(p => p.classList.remove('active'));
+      pin.classList.add('active');
+      renderMapInfo(pin.dataset.destino);
+    });
+  });
+  renderMapInfo('coatepeque');
+
+  // Reseñas de usuarios: filtro por calificación
+  const reviewFilterBtns = document.querySelectorAll('#reviewFilters .tab-btn');
+  const reviewCards = document.querySelectorAll('#reviewList .review-card');
+  reviewFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      reviewFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const rating = btn.dataset.rating;
+      reviewCards.forEach(card => {
+        const cardRating = Number(card.dataset.rating);
+        const show = rating === 'todas'
+          || (rating === '3' && cardRating <= 3)
+          || Number(rating) === cardRating;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Rutas sugeridas: generador de itinerario según interés y duración
+  const rutasData = {
+    naturaleza: {
+      medio: [
+        { time:'8:00 AM', title:'Lago de Coatepeque', desc:'Paseo en lancha y desayuno con vista al lago.' },
+        { time:'11:30 AM', title:'Mirador Cerro Verde', desc:'Vista panorámica de los volcanes de Izalco y Santa Ana.' }
+      ],
+      completo: [
+        { time:'6:00 AM', title:'Volcán de Santa Ana', desc:'Caminata guiada hasta el cráter con laguna sulfurosa.' },
+        { time:'11:00 AM', title:'Lago de Coatepeque', desc:'Almuerzo junto al lago y tiempo libre para nadar.' },
+        { time:'3:00 PM', title:'Parque Cerro Verde', desc:'Senderos cortos con vista a los tres volcanes.' }
+      ]
+    },
+    gastronomia: {
+      medio: [
+        { time:'9:00 AM', title:'Feria Gastronómica de Juayúa', desc:'Recorrido por los puestos de comida típica.' },
+        { time:'12:30 PM', title:'Café en Apaneca', desc:'Catación en una finca cafetalera de la zona.' }
+      ],
+      completo: [
+        { time:'9:00 AM', title:'Feria Gastronómica de Juayúa', desc:'Recorrido por los puestos de comida típica.' },
+        { time:'1:00 PM', title:'Café en Apaneca', desc:'Catación en una finca cafetalera de la zona.' },
+        { time:'4:30 PM', title:'Ataco al atardecer', desc:'Cena y murales del pueblo iluminados.' }
+      ]
+    },
+    cultura: {
+      medio: [
+        { time:'9:30 AM', title:'Joya de Cerén', desc:'Recorrido guiado por el sitio arqueológico maya.' },
+        { time:'1:00 PM', title:'Suchitoto', desc:'Caminata por las calles empedradas del centro histórico.' }
+      ],
+      completo: [
+        { time:'8:30 AM', title:'Joya de Cerén', desc:'Recorrido guiado por el sitio arqueológico maya.' },
+        { time:'12:00 PM', title:'Suchitoto', desc:'Almuerzo típico y calles empedradas del centro histórico.' },
+        { time:'3:30 PM', title:'Lago Suchitlán', desc:'Paseo en lancha al atardecer, avistamiento de aves.' }
+      ]
+    },
+    aventura: {
+      medio: [
+        { time:'7:30 AM', title:'Playa El Tunco', desc:'Clase de surf para principiantes con instructor local.' },
+        { time:'11:30 AM', title:'Playa El Sunzal', desc:'Sesión libre de surf en el point break.' }
+      ],
+      completo: [
+        { time:'6:30 AM', title:'Volcán de Santa Ana', desc:'Ascenso guiado antes de que suba el calor.' },
+        { time:'12:00 PM', title:'Playa El Tunco', desc:'Almuerzo frente al mar y clase de surf.' },
+        { time:'4:00 PM', title:'Playa El Sunzal', desc:'Sesión libre para practicar lo aprendido.' }
+      ]
+    }
+  };
+  document.getElementById('generarRuta').addEventListener('click', () => {
+    const interes = document.getElementById('routeInteres').value;
+    const duracion = document.getElementById('routeDuracion').value;
+    const pasos = rutasData[interes][duracion];
+    const output = document.getElementById('routeOutput');
+    output.innerHTML = pasos.map(p =>
+      '<div class="route-step"><span class="time">' + p.time + '</span><div><h4>' + p.title + '</h4><p>' + p.desc + '</p></div></div>'
+    ).join('');
+  });
+
+  // Buscador y filtro interactivo de destinos (elemento innovador)
+  const destinoSearch = document.getElementById('destinoSearch');
+  const filterPills = document.querySelectorAll('#filterPills .pill');
+  const destinoCards = document.querySelectorAll('#destinosGrid .destino-card');
+  const noResults = document.getElementById('noResults');
+  const resultCount = document.getElementById('resultCount');
+  let activeFilter = 'todos';
+
+  function applyFilters(){
+    const query = destinoSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    destinoCards.forEach(card => {
+      const categoria = card.dataset.categoria;
+      const nombre = card.dataset.nombre;
+      const matchesFilter = activeFilter === 'todos' || categoria === activeFilter;
+      const matchesSearch = query === '' || nombre.includes(query);
+      const isVisible = matchesFilter && matchesSearch;
+      card.style.display = isVisible ? '' : 'none';
+      if (isVisible) visibleCount++;
+    });
+
+    noResults.classList.toggle('show', visibleCount === 0);
+    resultCount.textContent = visibleCount === 1
+      ? '1 destino encontrado'
+      : visibleCount + ' destinos encontrados';
+  }
+
+  destinoSearch.addEventListener('input', applyFilters);
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = '¡Mensaje enviado!';
+    this.reset();
+    setTimeout(() => { btn.textContent = original; }, 2200);
+  });
+</script>
+
+</body>
+</html>
